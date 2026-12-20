@@ -100,3 +100,30 @@ thead th.col_text {
 .add {
     background-color: #28a745;
 }
+
+.ajouter {
+    background-color: #087eae;
+    border: 1px solid #087eae;
+    border-radius: 2px;
+    margin-left: 55px;
+}
+
+.annuler {
+    background-color: #087eae;
+    border: 1px solid #087eae;
+    border-radius: 2px;
+}
+
+.supprimer {
+    background-color: #087eae;
+    border: 1px solid #087eae;
+    border-radius: 2px;
+    margin-left: 10px;
+}
+
+.retour {
+    background-color: #087eae;
+    border: 1px solid #087eae;
+    border-radius: 2px;
+    margin-left: 700px;
+}

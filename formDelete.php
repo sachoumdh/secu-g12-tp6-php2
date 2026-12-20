@@ -3,11 +3,10 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
     <title>Supprimer une personne</title>
 </head>
 <body>
-
-    <h2>Supprimer une personne</h2>
 
     <!-- Structure d'un formulaire HTML : slides 90-92 -->
     <form action="deletePerson.php" method="POST">
@@ -20,12 +19,10 @@
 
 
         <!-- Bouton de soumission : slide 93 -->
-        <button type="submit" name="action" value="delete">Supprimer</button>
-        <button type="button" onclick="window.location.href='index.php';">Annuler</button>
+        <button type="submit" class="btn supprimer" name="action" value="delete">Supprimer</button>
+        <button type="button" class="btn annuler" onclick="window.location.href='index.php';">Annuler</button>
 
     </form>
-
-    <a href="index.php">Retour</a>
 
 </body>
 </html>
