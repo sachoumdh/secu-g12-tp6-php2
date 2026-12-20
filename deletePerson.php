@@ -1,32 +1,39 @@
 <?php
-// Démarrage de la session (slide 122).
+// Démarrer la session, slide de reference 125
 session_start();
 
-// Vérification que la demande concerne bien une suppression.
-// Annuler utilise maintenant un bouton sans soumission du formulaire.
-if (!isset($_POST['action']) || $_POST['action'] !== 'delete') {
-    header("Location: index.php");
-    exit;
-}
+// Vérifier que c'est le bouton supprimer qui a été cliqué et non annuler
+if (isset($_POST['action']) && $_POST['action'] == 'delete') {
 
-// Vérification que l'identifiant a été envoyé en POST
-// (variables superglobales : slides 12 et 82).
-if (isset($_POST['id'])) {
-    $id = trim($_POST['id']);
+    // Vérifier que l'identifiant a été envoyé avec POST, slide de reference 76 
+    if (isset($_POST['id'])) {
 
-    // Validation côté serveur : l'identifiant doit être un entier positif.
-    if (
-        filter_var($id, FILTER_VALIDATE_INT) !== false &&
-        (int) $id > 0 &&
-        isset($_SESSION['persons']) &&
-        array_key_exists((int) $id, $_SESSION['persons'])
-    ) {
-        // Suppression d'une personne du tableau associatif (slide 130).
-        unset($_SESSION['persons'][(int) $id]);
+        // Elimination des espaces et conversion en entier avec trim et int, slide de reference 130
+        $id = (int) trim($_POST['id']);
+
+        // Verifier si le id positif + tableau existant + clé existante slide de reference 65
+        if ($id > 0 && isset($_SESSION['persons']) && array_key_exists($id, $_SESSION['persons'])) {
+
+            // Cree un tableau vide pour stocker les personnes restantes après la suppression
+            $personnes_restantes = array();
+
+            // Parcours avec clé et valeur avec la boucle foreach, slide de reference 69
+            foreach ($_SESSION['persons'] as $cle => $personne) {
+
+                // On garde toutes les personnes sauf celle à supprimer
+                if ($cle != $id) {
+                    // Ajout par clé dans un tableau associatif , slide de reference 64
+                    $personnes_restantes[$cle] = $personne;
+                }
+            }
+
+            // Remplacement du tableau dans la session, slide de reference 125
+            $_SESSION['persons'] = $personnes_restantes;
+        }
     }
 }
 
-// Redirection vers la page principale (slide 125).
+// Redirection vers la page principale
 header("Location: index.php");
 exit;
 ?>

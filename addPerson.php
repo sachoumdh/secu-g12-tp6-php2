@@ -1,45 +1,44 @@
 <?php
-// Démarrage de la session (slide 122).
+// Démarrager la session, slide de reference 125
 session_start();
 
-// Vérification que les données ont été envoyées avec la méthode POST
-// (variables superglobales : slides 12 et 82).
-if (
-    isset($_POST['nom'], $_POST['prenom'], $_POST['points'])
-) {
-    // Suppression des espaces inutiles au début et à la fin (slide 130).
+// Vérifier la réception des données envoyées avec POST, slide de reference 76
+if (isset($_POST['nom']) && isset($_POST['prenom']) && isset($_POST['points'])) {
+
+    // Elimination des espaces (blanc) au début et à la fin de la phrase/mot en utiliant trim, slide de reference 130
     $nom = trim($_POST['nom']);
     $prenom = trim($_POST['prenom']);
-    $points = trim($_POST['points']);
 
-    // Validation côté serveur : les champs ne doivent pas être vides.
-    if (
-        $nom !== '' &&
-        $prenom !== '' &&
-        filter_var($points, FILTER_VALIDATE_INT) !== false &&
-        (int) $points >= 0
-    ) {
-        // Création du tableau de personnes si la session ne le contient pas.
-        // Fonction native isset() (slide 130).
+    // Conversion des points en entier, slide de reference 130
+    $points = (int) trim($_POST['points']);
+
+    // Verification des points si ils sont positifs ou nuls + les champs nom et prenom ne doivent pas etre vides
+    if (strlen($nom) > 0 && strlen($prenom) > 0 && $points >= 0) {
+
+        // Création tableau, slide de reference 76, et compteur d'identifiants, slide de reference 125
         if (!isset($_SESSION['persons'])) {
-            $_SESSION['persons'] = [];
+            $_SESSION['persons'] = array();
         }
 
-        // Recherche du prochain identifiant disponible.
-        // Fonction native max() (slide 130).
-        $ids = array_keys($_SESSION['persons']);
-        $id = empty($ids) ? 1 : max($ids) + 1;
+        // Récupérer l'identifiant puis mettre à jour le compteur, slide de reference 125
+        if (!isset($_SESSION['next_id'])) {
+            $_SESSION['next_id'] = 1;
+        }
 
-        // Ajout de la nouvelle personne au tableau associatif (slide 64).
-        $_SESSION['persons'][$id] = [
+        $id = $_SESSION['next_id'];
+        $_SESSION['next_id']++;
+
+        // Ajouter la nouvelle personne dans un tableau associatif, slide de reference 64
+        $_SESSION['persons'][$id] = array(
+            "id" => $id,
             "nom" => $nom,
             "prenom" => $prenom,
-            "points" => (int) $points
-        ];
+            "points" => $points
+        );
     }
 }
 
-// Redirection vers la page principale (slide 125).
+// Redirection vers la page principale
 header("Location: index.php");
 exit;
 ?>

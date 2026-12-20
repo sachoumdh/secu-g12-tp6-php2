@@ -11,10 +11,13 @@ if (!isset($_SESSION['persons'])) {
 
     // Déclaration d'un tableau associatif (slide 64).
     $_SESSION['persons'] = [
-        1 => ["nom" => "nom1", "prenom" => "prenom1", "points" => 5],
-        2 => ["nom" => "nom2", "prenom" => "prenom2", "points" => 10],
-        3 => ["nom" => "nom3", "prenom" => "prenom3", "points" => 15]
+        1 => ["id" => 1, "nom" => "nom1", "prenom" => "prenom1", "points" => 5],
+        2 => ["id" => 2, "nom" => "nom2", "prenom" => "prenom2", "points" => 10],
+        3 => ["id" => 3, "nom" => "nom3", "prenom" => "prenom3", "points" => 15]
     ];
+
+    // Prochain identifiant pour la nouvelle personne est 4
+    $_SESSION['next_id'] = 4;
 }
 
 // Récupération du tableau de la session.
@@ -59,14 +62,14 @@ foreach ($persons as $person) {
         <tbody>
             <?php
             // Initialisation du numéro de ligne.
-            $numero = 1;
+            $id = 1;
 
             // Parcours du tableau associatif avec foreach (slide 69).
             foreach ($persons as $id => $person) {
             ?>
                 <tr class="row">
                     <td class="col_number">
-                        <?php echo $numero; ?>
+                        <?php echo $id; ?>
                     </td>
 
                     <td class="col_text">
@@ -87,7 +90,7 @@ foreach ($persons as $person) {
                 </tr>
             <?php
                 // Incrémentation du numéro.
-                $numero++;
+                $id++;
             }
             ?>
         </tbody>

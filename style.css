@@ -89,18 +89,22 @@ thead th.col_text {
     border-radius: 3px;
 }
 
+/* bouton console de la page index */
 .console {
     background-color: #bd941c;
 }
 
+/* bouton supprimer de la page index */
 .delete {
     background-color: #e53935;
 }
 
+/* bouton ajouter de la page index */
 .add {
     background-color: #28a745;
 }
 
+/* bouton ajouter de la page formAdd */
 .ajouter {
     background-color: #087eae;
     border: 1px solid #087eae;
@@ -108,12 +112,14 @@ thead th.col_text {
     margin-left: 55px;
 }
 
+/* bouton annuler de la page formDelete et formAdd */
 .annuler {
     background-color: #087eae;
     border: 1px solid #087eae;
     border-radius: 2px;
 }
 
+/* bouton supprimer de la page formDelete */
 .supprimer {
     background-color: #087eae;
     border: 1px solid #087eae;
@@ -121,6 +127,7 @@ thead th.col_text {
     margin-left: 10px;
 }
 
+/* bouton retour de la page JSON */
 .retour {
     background-color: #087eae;
     border: 1px solid #087eae;
